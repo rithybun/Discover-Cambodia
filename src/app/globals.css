@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "../styles/sds-theme.css";
+
+/* Discover Cambodia Light & Dark Tokens on top of Figma Simple Design System (SDS) */
+:root,
+html[data-theme="light"] {
+  --sds-color-background-default-default: #ffffff;
+  --sds-color-background-default-default-hover: #f5f5f5;
+  --sds-color-background-default-secondary: #f5f5f5;
+  --sds-color-background-default-secondary-hover: #e6e6e6;
+  --sds-color-background-default-tertiary: #d9d9d9;
+  --sds-color-background-utilities-overlay: rgba(0, 0, 0, 0.5);
+  --sds-color-background-utilities-blanket: rgba(0, 0, 0, 0.7);
+  --sds-color-background-utilities-scrim: rgba(255, 255, 255, 0.8);
+
+  --sds-color-border-default-default: #d9d9d9;
+  --sds-color-border-brand-default: #005f5a;
+
+  --sds-color-text-default-default: #1e1e1e;
+  --sds-color-text-default-secondary: #757575;
+  --sds-color-text-default-tertiary: #b3b3b3;
+  --sds-color-text-neutral-default: #303030;
+  --sds-color-text-neutral-on-neutral: #f3f3f3;
+  --sds-color-text-danger-secondary: #c00f0c;
+
+  /* Discover Cambodia Teal Brand Tokens (Light) */
+  --sds-color-background-brand-default: #005f5a;
+  --sds-color-background-brand-hover: #004c48;
+  --sds-color-background-brand-secondary: #cbfbf1;
+  --sds-color-text-brand-default: #0b4f4a;
+  --sds-color-text-brand-secondary: #00786f;
+  --sds-color-text-brand-tertiary: #00bba7;
+  --sds-color-text-brand-on-brand: #f0fdfa;
+  --sds-color-text-brand-on-brand-secondary: #0b4f4a;
+
+  /* Map SDS typography families to Next.js Google Font variables + CJK/Khmer fallbacks */
+  --sds-typography-family-sans: var(--font-google-sans), "Google Sans", "PingFang SC", "Noto Sans SC", "Khmer Sangam MN", "Noto Sans Khmer", sans-serif;
+  --sds-typography-family-mono: var(--font-roboto-mono), "Roboto Mono", var(--font-google-sans), "Google Sans", "Noto Sans Khmer", monospace;
+  --sds-typography-body-font-family: var(--sds-typography-family-sans);
+  --sds-typography-heading-font-family: var(--sds-typography-family-sans);
+  --sds-typography-title-page-font-family: var(--sds-typography-family-sans);
+  --sds-typography-subtitle-font-family: var(--sds-typography-family-sans);
+  --sds-typography-subheading-font-family: var(--sds-typography-family-sans);
+  --sds-typography-code-font-family: var(--sds-typography-family-mono);
+  --sds-typography-heading-size-base: 20px;
+}
+
+html[lang="km"] {
+  --sds-typography-title-page-font-family: var(--font-angkor), var(--font-google-sans), "Angkor", "Google Sans", sans-serif;
+  --sds-typography-heading-font-family: var(--font-angkor), var(--font-google-sans), "Angkor", "Google Sans", sans-serif;
+}
+
+html[data-theme="dark"] {
+  --sds-color-background-default-default: #1e1e1e;
+  --sds-color-background-default-default-hover: #2c2c2c;
+  --sds-color-background-default-secondary: #2c2c2c;
+  --sds-color-background-default-secondary-hover: #383838;
+  --sds-color-background-default-tertiary: #383838;
+  --sds-color-background-utilities-overlay: rgba(0, 0, 0, 0.55);
+  --sds-color-background-utilities-blanket: rgba(0, 0, 0, 0.8);
+  --sds-color-background-utilities-scrim: rgba(18, 18, 18, 0.8);
+
+  --sds-color-border-default-default: #383838;
+  --sds-color-border-brand-default: #009689;
+
+  --sds-color-text-default-default: #f3f3f3;
+  --sds-color-text-default-secondary: #b3b3b3;
+  --sds-color-text-default-tertiary: #757575;
+  --sds-color-text-neutral-default: #e6e6e6;
+  --sds-color-text-neutral-on-neutral: #f3f3f3;
+  --sds-color-text-danger-secondary: #f4776a;
+
+  /* Discover Cambodia Teal Brand Tokens (Dark) */
+  --sds-color-background-brand-default: #00786f;
+  --sds-color-background-brand-hover: #005f5a;
+  --sds-color-background-brand-secondary: #134e4a;
+  --sds-color-text-brand-default: #5eead4;
+  --sds-color-text-brand-secondary: #2dd4bf;
+  --sds-color-text-brand-tertiary: #5eead4;
+  --sds-color-text-brand-on-brand: #f0fdfa;
+  --sds-color-text-brand-on-brand-secondary: #99f6e4;
+}
+
+@theme inline {
+  --font-sans: var(--font-google-sans), "Google Sans", "PingFang SC", "Noto Sans SC", "Khmer Sangam MN", "Noto Sans Khmer", sans-serif;
+  --font-mono: var(--font-roboto-mono), "Roboto Mono", var(--font-google-sans), "Google Sans", "Noto Sans Khmer", monospace;
+  --font-display: var(--font-angkor), "Angkor", var(--font-google-sans), sans-serif;
+}
+
+body {
+  background-color: var(--sds-color-background-default-default);
+  color: var(--sds-color-text-default-default);
+  font-family: var(--sds-typography-body-font-family);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+html[data-theme="dark"] .sds-icon-adaptive {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+
+html[data-theme="dark"] .sds-icon-adaptive {
+  filter: invert(0.92) hue-rotate(180deg);
+}
