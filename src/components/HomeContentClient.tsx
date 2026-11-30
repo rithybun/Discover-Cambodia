@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { HomeVideosSection } from "@/components/HomeVideosSection";
 import { StoryCard } from "@/components/StoryCard";
 import type { LocalizedText, StoryItem, VideoItem } from "@/data/mockContent";
@@ -15,23 +16,37 @@ interface HeroCard {
 }
 
 interface HomeContentClientProps {
-  mainHero: HeroCard;
-  sideHeroes: HeroCard[];
+  heroSlides: HeroCard[];
   latestStories: StoryItem[];
   latestVideos: VideoItem[];
 }
 
 export function HomeContentClient({
-  mainHero,
-  sideHeroes,
+  heroSlides,
   latestStories,
   latestVideos,
 }: HomeContentClientProps) {
   const { locale, t } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const totalSlides = heroSlides.length;
+  const activeHero = heroSlides[activeIndex] ?? heroSlides[0];
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setActiveIndex((prev) => (prev + 1) % totalSlides);
+  };
 
   return (
     <div className="mx-auto flex w-full max-w-[1152px] flex-col px-4 pb-12 sm:px-6">
-      {/* Hero Header + Bento Grid */}
+      {/* Hero Header + Featured Article Carousel */}
       <section className="flex flex-col gap-5 pt-2 sm:gap-6">
         <div className="flex flex-col gap-2">
           <p className="font-sans text-[15px] italic font-normal leading-[1.4] text-[var(--sds-color-text-brand-default)] sm:text-[16px]">
@@ -47,55 +62,65 @@ export function HomeContentClient({
           </h1>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 lg:h-[500px] lg:grid-cols-[1fr_352px]">
-          {/* Primary Hero Card */}
+        {/* Featured Article Card (581px desktop) */}
+        <div className="group relative flex h-[340px] w-full flex-col justify-end overflow-hidden rounded-[16px] sm:h-[460px] lg:h-[581px]">
           <Link
-            href={`/story/${mainHero.slug}`}
-            className="group relative flex h-[240px] flex-col justify-end overflow-hidden rounded-[16px] sm:h-[320px] lg:h-full"
+            href={`/story/${activeHero.slug}`}
+            className="absolute inset-0 z-0"
           >
             <img
-              src={mainHero.image}
-              alt={mainHero.title[locale]}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              src={activeHero.image}
+              alt={activeHero.title[locale]}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="relative flex h-full w-full flex-col justify-end bg-gradient-to-b from-[var(--sds-color-background-utilities-overlay)] from-50% to-[var(--sds-color-background-utilities-blanket)] p-4 sm:p-6">
-              <div className="flex flex-col gap-2 sm:gap-3">
-                <p className="font-mono text-[14px] font-normal leading-[1.3] text-[var(--sds-color-text-brand-tertiary)] sm:text-[16px]">
-                  {getLocalizedCategoryLabel(mainHero.category, locale)}
-                </p>
-                <h2 className="font-sans text-[18px] font-semibold leading-[1.2] tracking-[-0.4px] text-[var(--sds-color-text-brand-on-brand)] sm:text-[20px]">
-                  {mainHero.title[locale]}
-                </h2>
-              </div>
-            </div>
           </Link>
 
-          {/* Secondary Stacked Hero Cards */}
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:h-full lg:flex-col">
-            {sideHeroes.map((hero) => (
-              <Link
-                key={hero.slug}
-                href={`/story/${hero.slug}`}
-                className="group relative flex min-h-[190px] flex-1 flex-col justify-end overflow-hidden rounded-[16px] sm:min-h-[220px] lg:min-h-[246px]"
+          {/* Bottom Gradient + Backdrop Blur Overlay */}
+          <Link
+            href={`/story/${activeHero.slug}`}
+            className="relative z-10 flex w-full flex-col items-start gap-4 bg-gradient-to-b from-transparent to-[var(--sds-color-background-utilities-blanket)] pb-6 pl-4 pr-28 pt-10 backdrop-blur-[2px] sm:gap-6 sm:pb-8 sm:pl-6 sm:pr-32 sm:pt-12"
+          >
+            <span className="inline-flex items-center justify-center rounded-full bg-[var(--sds-color-background-utilities-scrim)] p-2 font-sans text-[14px] font-normal leading-none text-[var(--sds-color-text-brand-secondary)] sm:text-[16px]">
+              {getLocalizedCategoryLabel(activeHero.category, locale)}
+            </span>
+            <h2 className="max-w-[600px] font-sans text-[18px] font-semibold leading-[1.2] tracking-[-0.4px] text-[var(--sds-color-text-brand-on-brand)] drop-shadow-[0_4px_4px_rgba(12,12,13,0.15)] sm:text-[length:var(--sds-typography-heading-size-base)]">
+              {activeHero.title[locale]}
+            </h2>
+          </Link>
+
+          {/* Prev / Next Carousel Controls */}
+          {totalSlides > 1 && (
+            <div className="absolute bottom-0 right-0 z-20 flex items-center gap-3 p-4 sm:p-6">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous featured story"
+                className="flex cursor-pointer items-center justify-center rounded-[32px] bg-[var(--sds-color-background-utilities-scrim)] p-2.5 transition-transform hover:scale-105 sm:p-3"
               >
                 <img
-                  src={hero.image}
-                  alt={hero.title[locale]}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  src="/assets/chevron-left.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="sds-icon-adaptive size-4"
                 />
-                <div className="relative flex h-full w-full flex-col justify-end bg-gradient-to-b from-[var(--sds-color-background-utilities-overlay)] from-50% to-[var(--sds-color-background-utilities-blanket)] p-4 sm:p-6">
-                  <div className="flex flex-col gap-2 sm:gap-3">
-                    <p className="font-mono text-[14px] font-normal leading-[1.3] text-[var(--sds-color-text-brand-tertiary)] sm:text-[16px]">
-                      {getLocalizedCategoryLabel(hero.category, locale)}
-                    </p>
-                    <h2 className="font-sans text-[18px] font-semibold leading-[1.2] tracking-[-0.4px] text-[var(--sds-color-text-brand-on-brand)] sm:text-[20px]">
-                      {hero.title[locale]}
-                    </h2>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next featured story"
+                className="flex cursor-pointer items-center justify-center rounded-[32px] bg-[var(--sds-color-background-utilities-scrim)] p-2.5 transition-transform hover:scale-105 sm:p-3"
+              >
+                <img
+                  src="/assets/chevron-right-dark.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="sds-icon-adaptive size-4"
+                />
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

@@ -107,9 +107,9 @@ export const HERO_STORIES = [
     title: {
       en: "Sunrise Coffee by the River in Kampot: Local Roasters & Morning Markets",
       cn: "贡布河畔的日出咖啡：本地烘焙师与清晨集市指南",
-      kh: "កាហ្វេថ្ងៃរះមាត់ព្រែកកំពត៖ អ្នកលីងកាហ្វេក្នុងស្រុក និងផ្សារពេលព្រឹក",
+      kh: "កាហ្វេថ្ងៃរះមាត់ព្រែកកំពត៖ អ្នកលីងកាហ្វេក្នុងស្រុក និងផ្សារព្រឹក",
     },
-    image: "/images/hero-kampot.jpg",
+    image: "/images/featured-cambodia.png",
   },
   {
     slug: "silk-weavers-of-koh-dach",
@@ -688,6 +688,40 @@ export function getCreatorDisplayName(creatorSlug: string): string {
 export function getStoriesByCreator(creatorSlug: string): StoryItem[] {
   const matched = STORIES.filter(
     (s) => toCreatorSlug(s.author) === creatorSlug
+  );
+  if (matched.length > 0) {
+    return matched;
+  }
+  return STORIES;
+}
+
+export function toLocationSlug(name: string): string {
+  return toTagSlug(name);
+}
+
+export function getAllLocations(): string[] {
+  const seen = new Set<string>();
+  for (const story of STORIES) {
+    if (story.tags[0]) {
+      seen.add(story.tags[0]);
+    }
+  }
+  return Array.from(seen);
+}
+
+export function getLocationDisplayName(locationSlug: string): string {
+  for (const story of STORIES) {
+    const loc = story.tags[0];
+    if (loc && toLocationSlug(loc) === locationSlug) {
+      return loc;
+    }
+  }
+  return getTagDisplayName(locationSlug);
+}
+
+export function getStoriesByLocation(locationSlug: string): StoryItem[] {
+  const matched = STORIES.filter((s) =>
+    s.tags.some((t) => toLocationSlug(t) === locationSlug)
   );
   if (matched.length > 0) {
     return matched;

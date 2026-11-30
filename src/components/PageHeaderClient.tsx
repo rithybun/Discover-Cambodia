@@ -62,3 +62,22 @@ export function CreatorHeaderClient({ creatorName }: { creatorName: string }) {
     </div>
   );
 }
+
+export function LocationHeaderClient({
+  locationName,
+}: {
+  locationName: string;
+}) {
+  const { t } = useLanguage();
+
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="font-sans text-[16px] italic font-normal leading-[1.4] text-[var(--sds-color-text-brand-default)]">
+        {t.category.eyebrow}
+      </p>
+      <h1 className="font-sans text-[32px] font-bold leading-[1.2] tracking-[-0.96px] text-[var(--sds-color-text-default-default)] sm:text-[40px] lg:text-[48px]">
+        {locationName}
+      </h1>
+    </div>
+  );
+}

@@ -6,7 +6,12 @@ import {
   StoryListenButton,
   StoryShareButton,
 } from "@/components/StoryDetailActions";
-import { toCreatorSlug, toTagSlug, type StoryItem } from "@/data/mockContent";
+import {
+  toCreatorSlug,
+  toLocationSlug,
+  toTagSlug,
+  type StoryItem,
+} from "@/data/mockContent";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getLocalizedCategoryLabel } from "@/i18n/translations";
 
@@ -51,7 +56,7 @@ export function StoryDetailClient({
               <span>{localizedCategory}</span>
             </Link>
             <Link
-              href={`/tag/${toTagSlug(locationLabel)}`}
+              href={`/location/${toLocationSlug(locationLabel)}`}
               className="inline-flex items-center gap-2 font-sans text-[14px] font-normal leading-[1.4] text-[var(--sds-color-text-brand-default)] hover:underline"
             >
               <img
